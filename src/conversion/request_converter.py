@@ -74,10 +74,11 @@ def convert_claude_to_openai(
         i += 1
 
     # Build OpenAI request
+    max_tokens_key = "max_completion_tokens" if str(openai_model).startswith("o") else "max_tokens"
     openai_request = {
         "model": openai_model,
         "messages": openai_messages,
-        "max_tokens": min(
+        max_tokens_key: min(
             max(claude_request.max_tokens, config.min_tokens_limit),
             config.max_tokens_limit,
         ),
